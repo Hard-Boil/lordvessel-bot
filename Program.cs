@@ -12,7 +12,7 @@ public class Program
 
     private const int ServerPort = 7777;
     private GatewayClient client;
-    private List<Message> currentMessages = new();
+    private MessageList currentMessages = new();
 
     public static void Main(string[] args)
     {
@@ -105,7 +105,7 @@ public class Program
                     YLoc = float.Parse(splitMessage[3]),
                     ZLoc = float.Parse(splitMessage[4])
                 };
-                currentMessages.Add(msg);
+                currentMessages.Messages.Add(msg);
 
                 SendToDiscord("```ansi\n\u001b[1;32m" + name + "\u001b[0m has left a message at (\u001b[1;36m" + msg.XLoc + "\u001b[0m, \u001b[1;36m" + msg.YLoc + "\u001b[0m, \u001b[1;36m" + msg.ZLoc + "\u001b[0m):\n\u001b[1;33m" + msg.Content + "\u001b[0m\n```", 1587643449144770761);
                 
