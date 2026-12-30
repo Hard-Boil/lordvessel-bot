@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using System.Text;
+using System.Text.Json;
 using NetCord;
 using NetCord.Gateway;
 using NetCord.Logging;
@@ -106,8 +107,18 @@ public class Program
                 };
                 currentMessages.Add(msg);
 
-                SendToDiscord("```ansi\n\u001b[1;32m" + name + "\u001b[0m has left a message at (\u001b[1;36m" + msg.XLoc + "\u001b[0m, \u001b[1;36m" + msg.YLoc + "\u001b[0m, \u001b[1;36m" + msg.ZLoc + "\u001b[0m):\n\u001b[1;33m" + msg.Content + "\u001b[0m\n```", 1562885365822521445);
+                SendToDiscord("```ansi\n\u001b[1;32m" + name + "\u001b[0m has left a message at (\u001b[1;36m" + msg.XLoc + "\u001b[0m, \u001b[1;36m" + msg.YLoc + "\u001b[0m, \u001b[1;36m" + msg.ZLoc + "\u001b[0m):\n\u001b[1;33m" + msg.Content + "\u001b[0m\n```", 1587643449144770761);
                 
+                context.Response.StatusCode = 200;
+                context.Response.Close();
+            } else
+            if(path == "/messagerequest")
+            {
+                string jsonResponse = JsonSerializer.Serialize(currentMessages);
+                byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
+                context.Response.ContentType = "application/json";
+                context.Response.ContentLength64 = buffer.Length;
+                context.Response.OutputStream.Write(buffer, 0, buffer.Length);
                 context.Response.StatusCode = 200;
                 context.Response.Close();
             }
