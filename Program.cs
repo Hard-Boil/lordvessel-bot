@@ -114,6 +114,7 @@ public class Program
             } else
             if(path == "/messagerequest")
             {
+                Console.WriteLine("Current Message: " + JsonSerializer.Serialize(currentMessages) + " " + currentMessages.Count);
                 string jsonResponse = JsonSerializer.Serialize(currentMessages);
                 byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
                 context.Response.ContentType = "application/json";
