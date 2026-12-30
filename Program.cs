@@ -114,12 +114,12 @@ public class Program
             } else
             if(path == "/messagerequest")
             {
-                Console.WriteLine("Current Message: " + JsonSerializer.Serialize(currentMessages.Messages.ToArray()) + " " + currentMessages.Messages.Count);
                 var options = new JsonSerializerOptions()
                 {
                     IncludeFields = true,
                 };
-                string jsonResponse = JsonSerializer.Serialize(currentMessages.Messages.ToArray(), options);
+                Console.WriteLine("Current Message: " + JsonSerializer.Serialize(currentMessages, options) + " " + currentMessages.Messages.Count);
+                string jsonResponse = JsonSerializer.Serialize(currentMessages, options);
                 byte[] buffer = Encoding.UTF8.GetBytes(jsonResponse);
                 context.Response.ContentType = "application/json";
                 context.Response.ContentLength64 = buffer.Length;
