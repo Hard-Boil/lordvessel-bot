@@ -11,6 +11,7 @@ public class Program
 
     private const int ServerPort = 7777;
     private GatewayClient client;
+    private List<Message> currentMessages = new();
 
     public static void Main(string[] args)
     {
@@ -90,6 +91,25 @@ public class Program
 
                 context.Response.StatusCode = 200;
                 context.Response.Close();
+            } else
+            if(path == "/message")
+            {
+                using var reader = new StreamReader(context.Request.InputStream, context.Request.ContentEncoding);
+                string[] splitMessage = reader.ReadToEnd().Split(',');
+                string name = splitMessage[0];
+                Message msg = new Message
+                {
+                    Content = splitMessage[1],
+                    XLoc = float.Parse(splitMessage[2]),
+                    YLoc = float.Parse(splitMessage[3]),
+                    ZLoc = float.Parse(splitMessage[4])
+                };
+                currentMessages.Add(msg);
+
+                SendToDiscord("```ansi\n\u001b[1;32m" + name + "\u001b[0m has left a message at (\u001b[1;36m" + msg.XLoc + "\u001b[0m, \u001b[1;36m" + msg.YLoc + "\u001b[0m, \u001b[1;36m" + msg.ZLoc + "\u001b[0m):\n\u001b[1;33m" + msg.Content + "\u001b[0m\n```", 1562885365822521445);
+                
+                context.Response.StatusCode = 200;
+                context.Response.Close();
             }
             else
             {
@@ -103,4 +123,19 @@ public class Program
         }
     }
 
+}
+
+[Serializable]
+public class MessageList
+{
+    public List<Message> Messages = new();
+}
+
+[Serializable]
+public class Message
+{
+    public string Content = "";
+    public float XLoc;
+    public float YLoc;
+    public float ZLoc;
 }
